@@ -1,11 +1,12 @@
 # Project Ledger
+
 By RYNE.DEV
 
 **Project Ledger** is a next-generation, offline-first personal AI workspace. Built with privacy, speed, and aesthetics at its core, it brings the power of massive language models, semantic vector search, voice processing, and Optical Character Recognition (OCR) directly to your local machine.
 
 No cloud. No subscriptions. No telemetry. Your data never leaves your device.
 
-![Ledger Interface](docs/screenshot.png) *(Placeholder for screenshot)*
+![Ledger Interface](docs/screenshot.png)
 
 ## Features
 
@@ -26,6 +27,7 @@ No cloud. No subscriptions. No telemetry. Your data never leaves your device.
 ## Architecture & Tech Stack
 
 Ledger is built as a high-performance desktop application using:
+
 - **Tauri v2** (Rust) for the secure, lightweight desktop runtime.
 - **React + Vite + TypeScript** for a blisteringly fast frontend.
 - **Tailwind CSS v4** for a bespoke, premium editorial dark/light mode aesthetic.
@@ -41,6 +43,7 @@ Ledger is built as a high-performance desktop application using:
 ## Getting Started
 
 ### Prerequisites
+
 - [Node.js](https://nodejs.org/) (v18+)
 - [Rust](https://rustup.rs/)
 - [Ollama](https://ollama.com/) (Must be installed and running locally)
@@ -49,12 +52,14 @@ Ledger is built as a high-performance desktop application using:
 ### Installation
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/yourusername/project-ledger.git
    cd project-ledger
    ```
 
 2. Install dependencies:
+
    ```bash
    npm install
    ```

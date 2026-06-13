@@ -12,11 +12,12 @@ Project Ledger prioritizes user privacy and data security above all else. Becaus
 
 ## Reporting a Vulnerability
 
-While Ledger runs locally, vulnerabilities in the local webview, Tauri backend, or third-party crates/packages can still arise. 
+While Ledger runs locally, vulnerabilities in the local webview, Tauri backend, or third-party crates/packages can still arise.
 
 If you discover a security vulnerability within Project Ledger, please do not disclose it publicly. Instead, please report it via email to RYNE.DEV (the maintainer).
 
 **Please include the following in your report:**
+
 - A detailed description of the vulnerability.
 - Steps to reproduce the issue.
 - The operating system and environment details.
@@ -25,9 +26,9 @@ We will endeavor to respond to your report within 48 hours and work with you to 
 
 ## Supported Versions
 
-Currently, only the `main` branch (latest release) receives security updates. If you are running an outdated version or fork, please pull the latest changes before submitting a report.
+Currently, only the `master` branch (latest release) receives security updates. If you are running an outdated version or fork, please pull the latest changes before submitting a report.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| v0.1.x  | Yes                |
-| < v0.1  | No                 |
+| Version | Supported |
+| ------- | --------- |
+| v0.1.x  | Yes       |
+| < v0.1  | No        |
