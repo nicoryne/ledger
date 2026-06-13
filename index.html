@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Project Ledger — Offline-first multimodal AI desktop workspace" />
+    <title>Project Ledger</title>
+  </head>
+
+  <body>
+    <div id="root">
+      <style>
+        .boot-container {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          background-color: #0d0d0d;
+          color: #f2f0e9;
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+          z-index: 9999;
+        }
+        .boot-logo {
+          width: 64px;
+          height: 64px;
+          margin-bottom: 2rem;
+          animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+          opacity: 0.8;
+        }
+        .boot-text {
+          font-size: 11px;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          opacity: 0.5;
+          animation: blink 1.5s step-start 0s infinite;
+        }
+        @keyframes pulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.5; transform: scale(0.95); }
+        }
+        @keyframes blink {
+          50% { opacity: 0; }
+        }
+      </style>
+      <div class="boot-container">
+        <!-- Animated Logo -->
+        <img src="/R.svg" alt="Logo" class="boot-logo" />
+        <div class="boot-text">Initializing Systems</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

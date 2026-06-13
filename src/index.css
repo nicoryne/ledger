@@ -1,0 +1,162 @@
+/* ============================================================
+   Project Ledger — Global Stylesheet
+   Editorial / Print-Inspired Design System
+   ============================================================ */
+
+/* Google Fonts: Playfair Display (serif) + JetBrains Mono (mono) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+
+/* ---- Dark mode uses .dark class on <html> ---- */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Tailwind v4 Theme Configuration ---- */
+@theme {
+  /* Color Palette — Light */
+  --color-cream: #F4F2EB;
+  --color-cream-dark: #EBE8DF;
+  --color-charcoal: #1A1A1A;
+  --color-accent: #E8D52F;
+  --color-accent-dim: #C9B828;
+  --color-border: rgba(26, 26, 26, 0.2);
+  --color-border-heavy: rgba(26, 26, 26, 0.4);
+
+  /* Color Palette — Dark */
+  --color-charcoal-deep: #141413;
+  --color-charcoal-mid: #1E1D1A;
+  --color-charcoal-light: #262520;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, monospace;
+}
+
+/* ---- Global Reset & Base Styles ---- */
+
+/* Enforce zero border-radius globally — sharp edges only */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+html {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark {
+  background-color: var(--color-charcoal-deep);
+  color: var(--color-cream);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: inherit;
+  overflow: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Scrollbar Styling (Editorial) ---- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--color-charcoal-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-heavy);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(244, 242, 235, 0.15);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-charcoal);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 242, 235, 0.3);
+}
+
+/* ---- Selection Styling ---- */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-charcoal);
+}
+
+/* ---- Focus Reset ---- */
+*:focus {
+  outline: 2px solid color-mix(in srgb, var(--color-charcoal) 35%, transparent);
+  outline-offset: 1px;
+}
+
+.dark *:focus {
+  outline-color: color-mix(in srgb, var(--color-cream) 35%, transparent);
+}
+
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-charcoal) 35%, transparent);
+  outline-offset: 1px;
+}
+
+.dark *:focus-visible {
+  outline-color: color-mix(in srgb, var(--color-cream) 35%, transparent);
+}
+
+/* ---- Command Input Form Focus ---- */
+.command-input-container:focus-within {
+  outline: 2px solid color-mix(in srgb, var(--color-charcoal) 35%, transparent);
+  outline-offset: -2px;
+  background-color: #FFFFFF !important;
+}
+
+.dark .command-input-container:focus-within {
+  outline-color: color-mix(in srgb, var(--color-cream) 35%, transparent);
+  background-color: var(--color-charcoal-light) !important;
+}
+
+#command-input-block textarea:focus,
+#command-input-block textarea:focus-visible,
+#command-input-block button:focus,
+#command-input-block button:focus-visible {
+  outline: none !important;
+}
+
+/* ---- Utility Animations ---- */
+@keyframes pulse-accent {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tab-slide {
+  from { transform: translateX(-4px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
